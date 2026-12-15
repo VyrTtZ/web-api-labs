@@ -43,7 +43,7 @@ const AuthContextProvider = (props) => {
         userName
       }}
     >
-      {props.children} {/* eslint-disable-line */}
+      {props.children}
     </AuthContext.Provider>
   );
 };

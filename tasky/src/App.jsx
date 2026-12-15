@@ -6,8 +6,6 @@ import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
 import './App.css';
 import Header from "./components/SiteHeader";
 

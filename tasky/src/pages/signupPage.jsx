@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { Navigate } from "react-router";
 import { AuthContext } from "../contexts/authContext";
-import { Container, Typography, TextField, Button, Stack } from "@mui/material";
+import { Container, Typography, TextField, Button, Stack, Alert } from "@mui/material";
 
 const SignUpPage = () => {
   const context = useContext(AuthContext);
@@ -9,14 +9,26 @@ const SignUpPage = () => {
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [registered, setRegistered] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const register = async () => {
     let passwordRegEx = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
     const validPassword = passwordRegEx.test(password);
 
-    if (validPassword && password === passwordAgain) {
-      let result = await context.register(userName, password);
-      setRegistered(result);
+    if (!validPassword) {
+      setErrorMsg("Password doesn't meet the requirements.");
+      return;
+    }
+    if (password !== passwordAgain) {
+      setErrorMsg("Passwords don't match.");
+      return;
+    }
+
+    const result = await context.register(userName, password);
+    if (result.success) {
+      setRegistered(true);
+    } else {
+      setErrorMsg(result.msg);
     }
   };
 
@@ -37,6 +49,8 @@ const SignUpPage = () => {
           minimum of 8 characters (with at least one uppercase
           letter, one lowercase letter, one number, and one symbol).
         </Typography>
+
+        {errorMsg && <Alert severity="error">{errorMsg}</Alert>}
 
         <TextField
           label="User name"

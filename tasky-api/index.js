@@ -1,8 +1,9 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import tasksRouter from './api/tasks';
-//... other imports
+import authenticate from './authenticate';
 import usersRouter from './api/users';
+
 
 import './db';
 // other imports
@@ -28,10 +29,9 @@ app.use(express.static('public'));
 
 app.use(express.json());
 
-app.use('/api/tasks', tasksRouter);
 //Users router
 app.use('/api/users', usersRouter);
-
+app.use('/api/tasks', authenticate, tasksRouter);
 
 app.use(errHandler);
 
